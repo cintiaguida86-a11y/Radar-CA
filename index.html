@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radar CA | Inteligência em Compras</title>
+
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1195768815768295'); 
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1195768815768295&ev=PageView&noscript=1"
+    /></noscript>
+
+    <style>
+        :root {
+            --dourado-metalic: linear-gradient(to bottom, #f8e08a 0%, #d4a73d 50%, #b38628 100%);
+            --fundo-escuro: #000000;
+            --fundo-card: #0a0a0a;
+            --dourado: #d4a73d;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--fundo-escuro);
+            color: #ffffff;
+            line-height: 1.3;
+        }
+
+        .header-split {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 10px 5% 0px;
+            gap: 30px;
+        }
+
+        .logo-container { flex: 1; display: flex; justify-content: flex-end; }
+        .logo-principal { width: 100%; max-width: 320px; height: auto; filter: drop-shadow(0 0 8px rgba(212, 167, 61, 0.2)); }
+
+        .intro-text { flex: 1.2; text-align: left; }
+        .intro-text h1 { font-size: 2rem; color: var(--dourado); text-transform: uppercase; margin-bottom: 2px; }
+        .intro-text p { font-size: 0.95rem; color: #ccc; max-width: 500px; }
+
+        .clubes-section {
+            padding: 10px 5%; 
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .clubes-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 20px; 
+            margin-top: 15px; 
+        }
+        
+        /* QUADROS DOS GRUPOS MAIORES */
+        .clube-card {
+            background: var(--fundo-card);
+            border: 1px solid var(--dourado);
+            border-radius: 12px;
+            padding: 25px; /* Aumentei o preenchimento interno */
+            text-align: left;
+            min-height: 180px; /* Garante que os quadros fiquem maiores */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .clube-card h3 { color: #f8e08a; font-size: 1.2rem; margin-bottom: 8px; }
+        .clube-card p { color: #ccc; font-size: 0.95rem; margin-bottom: 15px; }
+
+        /* BOTÃO COM EFEITO AO PASSAR O MOUSE */
+        .btn-clube {
+            display: block;
+            background: var(--dourado-metalic);
+            color: #000;
+            text-align: center;
+            padding: 12px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            transition: all 0.3s ease; /* Transição suave para o efeito */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        /* Efeito de Hover (Passar a seta) */
+        .btn-clube:hover { 
+            transform: scale(1.05); /* Aumenta levemente o tamanho */
+            filter: brightness(1.2); /* Deixa mais brilhante */
+            box-shadow: 0 0 15px rgba(212, 167, 61, 0.6); /* Cria um brilho ao redor */
+            cursor: pointer;
+        }
+
+        .how-it-works { padding: 30px 5% 10px; text-align: center; }
+        .how-it-works h2 { margin-bottom: 20px; font-size: 1.8rem; }
+        .features-grid { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .feature-card { background: var(--fundo-card); padding: 25px; border-radius: 12px; flex: 1; max-width: 300px; border: 1px solid #1a1a1a; }
+        
+        .feature-card img { 
+            height: 130px; 
+            width: auto; 
+            margin-bottom: 15px; 
+            display: block; 
+            margin-left: auto; 
+            margin-right: auto; 
+        }
+
+        .diferenciais { text-align: center; padding: 20px 5% 40px; }
+        .diferenciais h2 { color: var(--dourado); font-size: 1.6rem; margin-bottom: 10px; }
+        .diferenciais-grid { display: flex; justify-content: center; gap: 8px; max-width: 1200px; margin: 15px auto; flex-wrap: wrap; }
+        .dif-item { border: 1px solid rgba(212, 167, 61, 0.4); border-radius: 30px; padding: 8px 15px; color: #fff; font-size: 0.75rem; background: rgba(255, 255, 255, 0.03); }
+
+        footer { padding: 20px; text-align: center; color: var(--dourado); font-weight: bold; border-top: 1px solid #111; font-size: 0.8rem; }
+
+        @media (max-width: 850px) {
+            .header-split { flex-direction: column; text-align: center; padding-top: 20px; }
+            .intro-text { text-align: center; }
+            .logo-container { justify-content: center; }
+            .clubes-grid { grid-template-columns: 1fr; }
+            .logo-principal { max-width: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-split">
+        <div class="logo-container">
+            <img src="logo-radar.png" alt="Radar CA" class="logo-principal">
+        </div>
+        <section class="intro-text">
+            <h1>Quem Somos</h1>
+            <p>O Radar Comércio Aberto monitora as melhores plataformas e entrega apenas o que vale a pena para você e sua família.</p>
+        </section>
+    </header>
+
+    <section class="clubes-section">
+        <h2 style="color: var(--dourado); margin-bottom: 5px;">Nossos Grupos</h2>
+        <div class="clubes-grid">
+            <div class="clube-card">
+                <h3>🍼 Mamãe & Bebê</h3>
+                <p>Enxoval e itens essenciais selecionados com cuidado.</p>
+                <a href="https://chat.whatsapp.com/GUw50xmESQrIOaspld4iia?mode=gi_t" class="btn-clube" onclick="fbq('track', 'Contact', {content_name: 'Bebe'});">Entrar no Grupo</a>
+            </div>
+
+            <div class="clube-card">
+                <h3>🏠 Casa & Utilidades</h3>
+                <p>Achados práticos para facilitar o seu lar.</p>
+                <a href="https://chat.whatsapp.com/JJfltJeOvxA0oSRQPMOSEo?mode=gi_t" class="btn-clube" onclick="fbq('track', 'Contact', {content_name: 'Casa'});">Entrar no Grupo</a>
+            </div>
+
+            <div class="clube-card">
+                <h3>📦 De tudo um pouco</h3>
+                <p>O melhor de diversos departamentos com descontos.</p>
+                <a href="#" class="btn-clube">Em breve</a>
+            </div>
+
+            <div class="clube-card">
+                <h3>✨ Beleza & Cuidados</h3>
+                <p>Cosméticos e autocuidado com os melhores preços.</p>
+                <a href="#" class="btn-clube">Em breve</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <h2>Como funciona</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <img src="monitoramento.png" alt="Monitoramento">
+                <h3 style="color: var(--dourado)">Monitoramento</h3>
+                <p style="color: #999">Análise de preços em tempo real.</p>
+            </div>
+            <div class="feature-card">
+                <img src="confianca.png" alt="Confiança">
+                <h3 style="color: var(--dourado)">Confiança</h3>
+                <p style="color: #999">Lojas oficiais e produtos avaliados.</p>
+            </div>
+            <div class="feature-card">
+                <img src="vip.png" alt="VIP">
+                <h3 style="color: var(--dourado)">Grupos VIP</h3>
+                <p style="color: #999">Links diretos enviados no celular.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="diferenciais">
+        <h2>Diferenciais</h2>
+        <div class="diferenciais-grid">
+            <div class="dif-item">✓ alertas objetivos</div>
+            <div class="dif-item">✓ economia inteligente</div>
+            <div class="dif-item">✓ produtos avaliados</div>
+            <div class="dif-item">✓ oportunidades reais</div>
+        </div>
+    </section>
+
+    <footer>
+        <p>COMÉRCIO ABERTO®</p>
+    </footer>
+
+</body>
+</html>
